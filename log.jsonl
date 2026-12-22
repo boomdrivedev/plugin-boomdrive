@@ -1,0 +1,16 @@
+{"schema":"sluice/log@1","at":"2026-12-20T17:24:57Z","event":"took","by":"deneb"}
+{"schema":"sluice/log@1","at":"2026-12-22T17:35:41Z","event":"submitted","id":2,"head":"0aa8da55180c3f0896b61af34e4f6f863a70f9b7"}
+{"schema":"sluice/log@1","at":"2026-12-22T17:35:45Z","event":"opened","combination":"c809e3bf7775309183a397b80bd7d0f08212fb91","run":0}
+{"schema":"sluice/log@1","at":"2026-12-22T17:35:45Z","event":"testing","combination":"c809e3bf7775309183a397b80bd7d0f08212fb91","submissions":[2],"place":""}
+{"schema":"sluice/log@1","at":"2026-12-22T17:37:41Z","event":"claimed","combination":"c809e3bf7775309183a397b80bd7d0f08212fb91","host":"deneb"}
+{"schema":"sluice/log@1","at":"2026-12-22T17:37:41Z","event":"testing","combination":"c809e3bf7775309183a397b80bd7d0f08212fb91","submissions":[2],"place":"sluice/try/main/1"}
+{"schema":"sluice/log@1","at":"2026-12-22T17:37:59Z","event":"running","combination":"c809e3bf7775309183a397b80bd7d0f08212fb91","run":0}
+{"schema":"sluice/log@1","at":"2026-12-22T17:38:02Z","event":"replayed","combination":"c809e3bf7775309183a397b80bd7d0f08212fb91","task":"root:format","hash":"32470839fd77bd1b0d0ef268699bb0bba4c446e28edf80de3078b6f596a0dd23","outcome":"pass"}
+{"schema":"sluice/log@1","at":"2026-12-22T17:38:02Z","event":"replayed","combination":"c809e3bf7775309183a397b80bd7d0f08212fb91","task":"root:lint","hash":"43fa652905604e67033fdb0c49f3cf2993388622d5e9d23307c2f029503d9ab1","outcome":"pass"}
+{"schema":"sluice/log@1","at":"2026-12-22T17:38:02Z","event":"detail","combination":"c809e3bf7775309183a397b80bd7d0f08212fb91","detail":{"took_ms":12,"estimate_ms":131,"changed":["moon.yml"]}}
+{"schema":"sluice/log@1","at":"2026-12-22T17:38:02Z","event":"ended","combination":"c809e3bf7775309183a397b80bd7d0f08212fb91","run":0}
+{"schema":"sluice/log@1","at":"2026-12-22T17:38:02Z","event":"result","combination":"c809e3bf7775309183a397b80bd7d0f08212fb91","result":"passed"}
+{"schema":"sluice/log@1","at":"2026-12-22T17:38:02Z","event":"landing","ids":[2],"from":"3ad0ad07a96eee66ad28224f925ff8adc9f23e5f","to":"63a197cb4494fe615deebfd3fe301f80a309dc31"}
+{"schema":"sluice/log@1","at":"2026-12-22T17:38:06Z","event":"released","place":"sluice/try/main/1"}
+{"schema":"sluice/log@1","at":"2026-12-22T17:38:06Z","event":"closed","combination":"c809e3bf7775309183a397b80bd7d0f08212fb91","run":0}
+{"schema":"sluice/log@1","at":"2026-12-22T17:38:09Z","event":"landed","ids":[2],"to":"63a197cb4494fe615deebfd3fe301f80a309dc31"}
