@@ -1,0 +1,29 @@
+{
+  "schema": "sluice/submission@1",
+  "id": 1,
+  "branch": "bolt/plugin-boomdrives-format-check-changes-no-file",
+  "head": "266d7f9dac4a9d06d12357fec13d36e84a545b4c",
+  "from": {
+    "agent": "chore/plugin-boomdrive-checks-its-format-in-a-copy",
+    "worktree": "chore/plugin-boomdrive-checks-its-format-in-a-copy",
+    "path": "/Users/chuck/.local/share/flume/places/8928cf8ec9ce/chore--plugin-boomdrive-checks-its-format-in-a-copy",
+    "host": "deneb"
+  },
+  "submitted": "2026-12-22T17:32:07Z",
+  "after": [],
+  "priority": 0,
+  "attempt": 1,
+  "state": "landed",
+  "tested": {
+    "combination": "f902ac2f214cfec055160af96bafeac0abe2202c",
+    "on": "3ad0ad07a96eee66ad28224f925ff8adc9f23e5f",
+    "submissions": [
+      1
+    ]
+  },
+  "result": "passed",
+  "landed_as": "0aa8da55180c3f0896b61af34e4f6f863a70f9b7",
+  "drive": "32eaa027-ca86-8bc8-aaa8-f77481c0a7c1",
+  "under_test_ms": 18000,
+  "span": "00-8e072da510687a3d3012d1d793a802b4-8159bccba49b6787-01"
+}

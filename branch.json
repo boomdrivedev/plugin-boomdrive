@@ -1,0 +1,24 @@
+{
+  "schema": "sluice/branch@1",
+  "branch": "bolt/plugin-boomdrives-format-check-changes-no-file",
+  "log": "sluice/log@1",
+  "base": "0aa8da55180c3f0896b61af34e4f6f863a70f9b7",
+  "verified": true,
+  "covered_by": {
+    "at": "0aa8da55180c3f0896b61af34e4f6f863a70f9b7",
+    "result": "passed",
+    "ran": 2,
+    "replayed": 0
+  },
+  "window": 2,
+  "next_place": 2,
+  "next_candidate": 2,
+  "candidates": [],
+  "landing": null,
+  "release": [],
+  "outbox": [],
+  "lead": "deneb",
+  "landed": "0aa8da55180c3f0896b61af34e4f6f863a70f9b7",
+  "made_from": "main",
+  "kept": "2026-12-22T17:32:37Z"
+}
