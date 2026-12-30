@@ -23,23 +23,33 @@ launch names one by its identity:
 
 | Kind | What it does |
 |---|---|
-| `boomdrive/research@6` | Settles an open question: its agent reads widely, asks one question at a time, and proposes what it finds to Boom. |
-| `boomdrive/ruling@9` | Drafts each rule that a person's words already state, and proposes them to Boom together. |
+| `boomdrive/research@7` | Settles an open question: its agent reads widely, asks in one set what only the person can say, and proposes what it finds to Boom. |
+| `boomdrive/ruling@10` | Drafts each rule that a person's words already state, and proposes them to Boom together. |
+
+An older version stays in its folder, unchanged, for whoever locked it.
+`prompts/how-to-ask.md` is the shared text on how an agent asks a person, and
+a kind's next version takes it as it stands then.
 
 They lie here since they run no tool's own program
 (`a-kind-lies-with-the-tool-whose-program-it-runs-else-in-the-core-plugin`).
 On a host, `~/.config/flume/sources/boomdrive.toml` gives the whole path
 of this repository's `flume/kinds` as its `kinds_dir`, and
-`flume kinds lock boomdrive/research@6` records the kind. The repository
+`flume kinds lock boomdrive/research@7` records the kind. The repository
 that the work is in declares the source `boom`, as `[context.boom]` in its
 `.config/flume.toml`.
 
-Both need a flume that reads a stage's `context` and takes a question as a
-set (`flume needs --set`). No release up to v0.73.0 does: it passes over
-the key with no word, and the agent then starts without its brief.
+`boomdrive/research@7` and `boomdrive/ruling@10` need a flume newer than
+v0.73.0, or their agents can't ask: v0.73.0 has no `flume needs --set`. It
+also passes over a stage's `context` with no word, and the agent then starts
+without its brief.
 
 Both run their agent in the mode `full`, which asks for no permission, and
-both can read the web. Run them where that is acceptable.
+both can read the web. Run them where that is acceptable. The older
+`boomdrive/research@6` and `boomdrive/ruling@9` name no tool for the web, so
+with a flume newer than v0.73.0 they can't read it.
+
+Boom's own plugin brings the skills `boom:proposing-claims`, which both name,
+and `boom:writing-narratives`, which `boomdrive/research@7` names too.
 
 **Status.** The two kinds are built. The presets are designed, not built:
 `boom/presets/`, where they go, holds only a `.gitkeep`. The parts follow
