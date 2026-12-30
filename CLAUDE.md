@@ -1,10 +1,11 @@
 # plugin-boomdrive
 
 plugin-boomdrive is the core Boomdrive plugin `boomdrive`: the policy
-library. It gives the family's test policy presets, `boomdrive/prototype`
-for a system that no one else runs and `boomdrive/recommended` for a
-system that people use, each a policy that a repository's policy file
-extends as `boomdrive/<preset>@<version>`, at this repository's tag
+library, and the flume kinds that run no tool's own program. It gives
+the family's test policy presets, `boomdrive/prototype` for a system that
+no one else runs and `boomdrive/recommended` for a system that people
+use, each a policy that a repository's policy file extends as
+`boomdrive/<preset>@<version>`, at this repository's tag
 (`the-policy-library-is-the-core-plugin-boomdrive-in-a-repository-of-its-own`,
 `a-preset-is-a-policy-that-a-repository-extends`). Boom alone reads a
 policy, with `boom policy check`, and the policy format is a schema of
@@ -16,8 +17,15 @@ from the plugin template
 Each part lies in a folder named for the tool that reads it, and the
 plugin holds no manifest
 (`a-plugin-gives-each-part-under-a-name-one-tool-owns`): its presets are
-Boom's, in `boom/presets/<name>.toml`. It holds no script and no schema.
-It is designed, not built: `boom/presets/` holds only a `.gitkeep`.
+Boom's, in `boom/presets/<name>.toml`, and its kinds are flume's, in
+`flume/kinds/<kind>@<version>/`. It holds no script and no schema. The
+presets are designed, not built: `boom/presets/` holds only a `.gitkeep`.
+
+The kinds are `boomdrive/research` and `boomdrive/ruling`
+(`a-kind-lies-with-the-tool-whose-program-it-runs-else-in-the-core-plugin`).
+A change to a published kind's `kind.toml` or prompt is a new version, in
+a folder of its own: flume refuses a locked version whose content changed
+(`a-kinds-content-matches-its-locks-hash-at-each-launch`).
 
 ## The design
 
@@ -79,15 +87,16 @@ for the projects a candidate affects: no test runs in a gate (the user,
 
 | tag | what | who requires it |
 |---|---|---|
-| `check-static` | the root's format (treefmt, each formatter `treefmt.nix` configures) and lint (statix over the Nix) | main and `bolt/*` |
-| `check-fast` | the same two, and a project's tests once it has some | no gate |
+| `check-static` | the root's format (treefmt, each formatter `treefmt.nix` configures) and lint (statix over the Nix); the tests' format and lint (ruff) and type check (mypy) | main and `bolt/*` |
+| `check-fast` | the same, and the tests of the kinds, which read each package through weir | no gate |
 
 Run the gate's checks through sluice, so the agents on this host take
 turns under its bound: once your work is committed, `sluice exec main`
 for the gate's checks, and `sluice exec main -- moon run root:<task>`
-for one task. Then submit. The one project is `root`, which
-`.moon/workspace.yml` lists: a folder of the plugin's becomes a project
-of its own once it holds code with checks of its own.
+for one task. Then submit. `.moon/workspace.yml` lists the projects,
+`root` and `tests` (`tests/`, the tests of `flume/kinds/`): a folder of
+the plugin's becomes a project of its own once it holds code with checks
+of its own.
 `sluice exec main -- moon run :#check-static` runs what the gate
 requires (`every-build-and-test-of-an-agent-counts-in-its-hosts-room`).
 

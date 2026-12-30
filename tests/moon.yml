@@ -1,0 +1,33 @@
+$schema: 'https://moonrepo.dev/schemas/project.json'
+
+# The tests of the plugin's kinds, flume/kinds/. They lie outside flume/, which
+# holds only what flume reads (a-plugin-gives-each-part-under-a-name-one-tool-owns).
+# They are Python's standard library alone, since the gate's sandbox reaches no
+# network to install a package from (.config/sluice.toml). treefmt lays out the
+# kinds' TOML (root:format).
+language: 'python'
+layer: 'library'
+
+fileGroups:
+  sources: ['*.py']
+  pins: ['/devenv.nix', '/devenv.lock']
+
+tasks:
+  format:
+    command: 'ruff format --check --diff --no-cache .'
+    inputs: ['@group(sources)', '@group(pins)']
+    tags: [check-fast, check-static]
+  # The target makes tomllib the standard library's.
+  lint:
+    command: 'ruff check --no-cache --target-version py311 .'
+    inputs: ['@group(sources)', '@group(pins)']
+    tags: [check-fast, check-static]
+  typecheck:
+    command: 'mypy --strict --cache-dir=/dev/null .'
+    inputs: ['@group(sources)', '@group(pins)']
+    tags: [check-fast, check-static]
+  # Reads each package through weir, as flume does.
+  test:
+    command: 'python3 -B -m unittest -v'
+    inputs: ['@group(sources)', '/flume/kinds/**/*', '@group(pins)']
+    tags: [check-fast]
