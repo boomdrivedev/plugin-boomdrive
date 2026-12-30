@@ -52,8 +52,13 @@ show one made-up bakery. A project's own symbols stay in that project's
 repository, in `diagrams/things.json`.
 
 To install it, copy the folder `skills/drawing-diagrams/` to where your agent
-looks for skills, for Claude Code `~/.claude/skills/drawing-diagrams/`. Part 4 of
-`SKILL.md` then installs the packages that its programs load.
+looks for skills:
+
+- for agents that Flume starts, the repository's own
+  `.claude/skills/drawing-diagrams/`: they don't look in `~/.claude/skills/`;
+- for a person's own Claude Code, `~/.claude/skills/drawing-diagrams/`.
+
+Part 4 of `SKILL.md` then installs the packages that its programs load.
 
 What it is made of, each with its licence:
 
