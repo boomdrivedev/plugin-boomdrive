@@ -26,6 +26,10 @@ presets are designed, not built: `boom/presets/` holds only a `.gitkeep`.
 
 The kinds are `boomdrive/research` and `boomdrive/ruling`
 (`a-kind-lies-with-the-tool-whose-program-it-runs-else-in-the-core-plugin`).
+Whoever writes a kind's next version takes the shared text on how an agent
+asks a person, `prompts/how-to-ask.md`, word for word as it stands then
+(`a-question-has-one-form-in-each-store-and-on-each-page`).
+`prompts/` holds the text that the kinds share, and no tool reads it.
 A change to a published kind's `kind.toml` or prompt is a new version, in
 a folder of its own: flume refuses a locked version whose content changed
 (`a-kinds-content-matches-its-locks-hash-at-each-launch`).
