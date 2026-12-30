@@ -1,0 +1,14 @@
+# Screen flow: which screen leads where, and what a person does to get there.
+...@_style
+...@_project
+menu: The menu {class: screen-rail; left: 0; top: 0}
+bread: A bread, opened {class: screen-drawer; left: 420; top: 0}
+note: What to leave out? {class: screen-form; left: 420; top: 300}
+touch: Your fingerprint {class: screen-touch; left: 860; top: 0}
+orders: Your orders {class: screen-board; left: 1300; top: 0}
+menu -> bread: Open {class: step}
+bread -> touch: Order {class: decides}
+touch -> orders: a touch {class: decides}
+bread -> note: Change it {class: step}
+note -> menu: a new price comes {class: copied}
+orders -> menu: "the next order" {class: copied}

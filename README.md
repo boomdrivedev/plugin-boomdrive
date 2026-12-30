@@ -4,8 +4,8 @@ The core Boomdrive plugin
 ## boomdrive
 
 This repository is the core Boomdrive plugin `boomdrive`, made from the
-plugin template: the policy library, and two kinds of work for flume. It
-gives the family's test policy presets, `boomdrive/prototype` and
+plugin template: the policy library, two kinds of work for flume, and the
+skill by which an agent draws. It gives the family's test policy presets, `boomdrive/prototype` and
 `boomdrive/recommended`, each a policy that a repository's policy file
 extends as
 `boomdrive/<preset>@<version>`, at this repository's tag. Each part lies
@@ -41,7 +41,37 @@ the key with no word, and the agent then starts without its brief.
 Both run their agent in the mode `full`, which asks for no permission, and
 both can read the web. Run them where that is acceptable.
 
-**Status.** The two kinds are built. The presets are designed, not built:
+## How an agent draws
+
+`skills/drawing-diagrams/` is a skill in the open Agent Skills format. It is
+the one guide for each agent that draws a diagram
+(`each-diagram-that-an-agent-draws-follows-the-one-guide`): the style, fourteen
+types to start from, the symbols that every system has, and the programs that
+draw a picture and look at it. `SKILL.md` says how to use it. Its examples all
+show one made-up bakery. A project's own symbols stay in that project's
+repository, in `diagrams/things.json`.
+
+To install it, copy the folder `skills/drawing-diagrams/` to where your agent
+looks for skills, for Claude Code `~/.claude/skills/drawing-diagrams/`. Part 4 of
+`SKILL.md` then installs the packages that its programs load.
+
+What it is made of, each with its licence:
+
+| Part | Where it is | Licence |
+|---|---|---|
+| [IBM Plex Sans](https://github.com/IBM/plex) 3.006, four cuts, unchanged | copied to `fonts/`; each picture holds the letters that it uses | SIL Open Font License 1.1, in `fonts/OFL.txt`. It allows a copy with its licence beside it, and forbids to sell the font by itself |
+| [Lucide](https://lucide.dev) 1.96.0, the icons | the icons in use, copied into `_symbols.d2`, `_project.d2` and the pictures; the rest is installed | ISC, and MIT for the icons that come from Feather, both in `LICENSE-lucide.txt` |
+| [Simple Icons](https://simpleicons.org) 16.42.0, the brands | Stripe's mark, copied into the bakery's symbols and pictures; the rest is installed | CC0 1.0 for the collection; a brand's own terms can differ. A mark stays its owner's trademark: use it only to name that company's product |
+| [D2](https://github.com/d2lang/d2) 0.5.1 for JavaScript, with its layout engine TALA | installed | MPL 2.0 |
+| [Playwright](https://playwright.dev) 1.64.1, `playwright-core` | installed | Apache 2.0 |
+| [Node.js](https://nodejs.org) | the machine's own | MIT |
+| [Google Chrome](https://www.google.com/chrome/), which `look.mjs` opens | the machine's own | Google's own terms; nothing of it is copied |
+
+`package.json` pins the version of each package that is installed, and
+`package-lock.json` its hash, which `npm ci` checks. This repository holds no copy
+of them.
+
+**Status.** The two kinds and the skill are built. The presets are designed, not built:
 `boom/presets/`, where they go, holds only a `.gitkeep`. The parts follow
 the plugin's claims in Boom, among them
 `a-plugin-gives-each-part-under-a-name-one-tool-owns`.
@@ -51,5 +81,5 @@ the plugin's claims in Boom, among them
 ```sh
 sluice exec main                            # the gate's checks, check-static
 sluice exec main -- moon run root:format    # one task
-sluice exec main -- moon run tests:test     # the kinds' tests, in no gate
+sluice exec main -- moon run tests:test     # the kinds' and the skill's tests, in no gate
 ```

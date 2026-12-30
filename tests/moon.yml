@@ -1,7 +1,8 @@
 $schema: 'https://moonrepo.dev/schemas/project.json'
 
-# The tests of the plugin's kinds, flume/kinds/. They lie outside flume/, which
-# holds only what flume reads (a-plugin-gives-each-part-under-a-name-one-tool-owns).
+# The tests of the plugin's kinds, flume/kinds/, and of the programs of the skill
+# drawing-diagrams. They lie outside flume/ and skills/, which
+# hold only what their tools read (a-plugin-gives-each-part-under-a-name-one-tool-owns).
 # They are Python's standard library alone, since the gate's sandbox reaches no
 # network to install a package from (.config/sluice.toml). treefmt lays out the
 # kinds' TOML (root:format).
@@ -26,8 +27,9 @@ tasks:
     command: 'mypy --strict --cache-dir=/dev/null .'
     inputs: ['@group(sources)', '@group(pins)']
     tags: [check-fast, check-static]
-  # Reads each package through weir, as flume does.
+  # Reads each kind's package through weir, as flume does, and runs the skill's
+  # programs with Node.
   test:
     command: 'python3 -B -m unittest -v'
-    inputs: ['@group(sources)', '/flume/kinds/**/*', '@group(pins)']
+    inputs: ['@group(sources)', '/flume/kinds/**/*', '/skills/drawing-diagrams/**/*', '@group(pins)']
     tags: [check-fast]

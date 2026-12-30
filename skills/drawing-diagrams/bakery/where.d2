@@ -1,0 +1,56 @@
+# Where it runs, for a system in somebody else's cloud: the bakery's shop on a phone and at Amazon.
+...@_style
+...@_project
+guest: |md
+  **A customer**  
+  Orders by nine in the evening
+| {class: person; left: 0; top: 130}
+app: |md
+  **The app**  
+  iPhone and Android
+| {class: phone; left: 380; top: 130}
+aws: Amazon, Frankfurt {
+  class: panel; left: 760; top: 0
+  front: |md
+    **Orders**  
+    A function for each call
+  | {class: [function; hot]; left: 0; top: 0}
+  data: |md
+    **Order book**  
+    Kept for ten years
+  | {class: store; left: 0; top: 160}
+  queue: |md
+    **Tonight's orders**  
+    One message for each
+  | {class: queue; left: 400; top: 0}
+  plan: |md
+    **Baking plan**  
+    Runs at 9 PM
+  | {class: function; left: 400; top: 160}
+  front -> data: writes {class: step}
+  front -> queue: {class: moves}
+  queue -> plan: {class: moves}
+}
+shop: The bakery {
+  class: inside; left: 1640; top: 40
+  screen: |md
+    **Screen at the oven**  
+    What to bake, in order
+  | {class: oven; left: 0; top: 0}
+  van: |md
+    **The van**  
+    Its route for the morning
+  | {class: van; left: 0; top: 160}
+}
+pay: Elsewhere {
+  class: elsewhere; left: 700; top: 440
+  stripe: |md
+    **Stripe**  
+    Takes the money
+  | {class: stripe; left: 0; top: 0}
+}
+guest -> app: orders {class: decides}
+app -> aws.front: {class: step}
+aws.front -> pay.stripe: charges {class: decides}
+aws.plan -> shop.screen: {class: moves}
+shop.screen -> shop.van: loaded {class: step}

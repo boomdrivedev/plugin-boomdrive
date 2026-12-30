@@ -1,0 +1,38 @@
+# Lifecycle: every state of one thing, and what moves it on.
+...@_style
+...@_project
+planned: |md
+  **Planned**  
+  On tonight's list
+| {class: plan; left: 0; top: 0}
+baking: |md
+  **Baking**  
+  Its breads are in the oven
+| {class: [running; many]; left: 400; top: 0}
+ready: |md
+  **Ready to go**  
+  Every bread is in its box
+| {class: [box; hot]; left: 800; top: 0}
+driving: |md
+  **On its way**  
+  In the van, on its route
+| {class: van; left: 1200; top: 0}
+delivered: |md
+  **Delivered**  
+  At the door, for good
+| {class: done; left: 1600; top: 0}
+failed: |md
+  **Not delivered**  
+  Nobody opened twice
+| {class: broken; left: 1200; top: 190}
+calling: |md
+  **Calling**  
+  One call, one new hour
+| {class: phone; left: 800; top: 190}
+planned -> baking {class: step}
+baking -> ready {class: step}
+ready -> driving: baker nods {class: decides}
+driving -> delivered: in time {class: step}
+driving -> failed: nobody in {class: copied}
+failed -> calling {class: step}
+calling -> ready: new hour {class: step}

@@ -1,0 +1,55 @@
+# Containers: what runs inside, and how it talks.
+...@_style
+...@_project
+customer: |md
+  **A customer**  
+  A browser, or the app
+| {class: person; left: 0; top: 60}
+shop: The shop online, in Amazon's cloud {
+  class: panel
+  left: 400; top: 0
+  page: |md
+    **Page**  
+    The menu and the basket
+  | {class: [page; hot]; left: 0; top: 0}
+  desk: |md
+    **Order desk**  
+    Checks and passes on
+  | {class: server; left: 400; top: 0}
+  recipes: |md
+    **Recipe book**  
+    Recipes and prices
+  | {class: recipe; left: 800; top: 0}
+  orders: |md
+    **Order books**  
+    One for each shop
+  | {class: [store; many]; left: 400; top: 170}
+  files: |md
+    **Files**  
+    A picture of each bread
+  | {class: files; left: 800; top: 170}
+}
+bakery: The bakery's computer {
+  class: inside
+  left: 400; top: 430; height: 250
+  tills: |md
+    **Tills**  
+    One program for each till
+  | {class: [till; many]; left: 0; top: 0}
+  sales: |md
+    **Day books**  
+    The sales of each day
+  | {class: [store; many]; left: 400; top: 0}
+  keys: |md
+    **The till's key**  
+    Signs each payment
+  | {class: key; left: 800; top: 0}
+}
+customer -> shop.page: opens {class: step}
+shop.page -> shop.desk: asks {class: step}
+shop.desk -> shop.recipes: reads {class: step}
+shop.desk -> shop.orders: routes {class: step}
+shop.recipes -> shop.files: keeps {class: step}
+shop.orders <-> bakery.sales: syncs sales {class: moves}
+bakery.tills -> bakery.sales: write {class: step}
+bakery.tills -> bakery.keys: sign with {class: step}

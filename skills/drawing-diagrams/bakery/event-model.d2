@@ -1,0 +1,60 @@
+# Event model: what a person sees, asks for and gets back, step by step. Each panel is one unit of work.
+...@_style
+...@_project
+see: What is seen {class: row; left: 0; top: 102}
+ask: Asked, or shown {class: row; left: 0; top: 252}
+was: What happened {class: row; left: 0; top: 402}
+one: Place an order {
+  class: panel; left: 190; top: 0; width: 382; height: 520
+  screen: |md
+    **The basket**  
+    On the phone
+  | {class: page; left: 0; top: 10}
+  press: |md
+    **Order**  
+    And pay with a card
+  | {class: ask; left: 0; top: 160}
+  fact: |md
+    **Order placed**  
+    By whom, which breads
+  | {class: [happened; hot]; left: 0; top: 310}
+  screen -> press -> fact: {class: step}
+}
+two: Know what to bake {
+  class: panel; left: 602; top: 0; width: 382; height: 520
+  list: |md
+    **Orders to bake**  
+    Paid, and for tomorrow
+  | {class: shown; left: 0; top: 160}
+}
+three: Start a batch {
+  class: panel; left: 1014; top: 0; width: 382; height: 520
+  baker: |md
+    **The baker**  
+    Looks at the list
+  | {class: person; left: 0; top: 10}
+  start: |md
+    **Start this batch**  
+    When an oven is free
+  | {class: ask; left: 0; top: 160}
+  fact: |md
+    **Batch started**  
+    When, and in which oven
+  | {class: [happened; hot]; left: 0; top: 310}
+  baker -> start -> fact: {class: step}
+}
+four: Watch it being baked {
+  class: panel; left: 1426; top: 0; width: 382; height: 520
+  board: |md
+    **Screen at the oven**  
+    What to take out next
+  | {class: page; left: 0; top: 10}
+  list: |md
+    **What is baking**  
+    Batch, oven, how long
+  | {class: shown; left: 0; top: 160}
+  list -> board: {class: step}
+}
+one.fact -> two.list: {class: moves}
+two.list -> three.baker: {class: moves}
+three.fact -> four.list: {class: moves}

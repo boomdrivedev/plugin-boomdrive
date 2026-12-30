@@ -1,0 +1,33 @@
+# Decision tree: which way it goes, and what decides it. Each end is a case to build and to test.
+...@_style
+...@_project
+tray: |md
+  **A finished tray**  
+  The oven says it is done
+| {class: oven; left: 0; top: 162}
+brown: "Is the crust brown?" {class: choice; left: 370; top: 140}
+who: "Does somebody\ncollect it?" {class: choice; left: 760; top: 40}
+twice: "Baked twice\nalready?" {class: choice; left: 760; top: 290}
+van: |md
+  **The van takes it**  
+  On the morning's route
+| {class: van; left: 1150; top: 0}
+card: |md
+  **The customer is called**  
+  It waits at the counter
+| {class: [bell; hot]; left: 1150; top: 120}
+again: |md
+  **It goes in again**  
+  For five more minutes
+| {class: again; left: 1150; top: 250}
+stop: |md
+  **The baker is called**  
+  And looks at the oven
+| {class: [bell; hot]; left: 1150; top: 370}
+tray -> brown: {class: step}
+brown -> who: yes {class: step}
+brown -> twice: no {class: step}
+who -> van: no {class: step}
+who -> card: yes {class: decides}
+twice -> again: no {class: step}
+twice -> stop: yes {class: decides}

@@ -1,0 +1,17 @@
+# Sequence: who says what to whom, in time.
+...@_style
+...@_project
+layout: sequence
+app: The app {style: {fill: "#d9eff1"; stroke: "#0f7480"; stroke-width: 1; border-radius: 12; bold: true; font-size: 18}}
+shop: The shop {style: {fill: "#d9eff1"; stroke: "#0f7480"; stroke-width: 1; border-radius: 12; bold: true; font-size: 18}}
+till: The till {style: {fill: "#fae5d6"; stroke: "#b3551c"; stroke-width: 1; border-radius: 12; bold: true; font-size: 18}}
+stripe: Stripe {style: {fill: "#e9e7e0"; stroke: "#4a505b"; stroke-width: 1; border-radius: 12; bold: true; font-size: 18}}
+baker: The baker {style: {fill: "#f4e9c8"; stroke: "#8a6a0c"; stroke-width: 1; border-radius: 12; bold: true; font-size: 18}}
+app -> shop: sends an order {class: step}
+shop -> till: asks for the money {class: step}
+till -> till.t: adds it up with the delivery {class: step}
+till.t -> stripe: "right: charges the card" {class: decides}
+till.t -> shop: paid {class: copied}
+shop -> baker: the order can be baked {class: moves}
+baker -> till: closes the day {class: decides}
+till -> stripe: asks for the day's money {class: decides}
