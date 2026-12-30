@@ -18,6 +18,8 @@ _: {
       ".gitignore"
       # The empty marker that keeps the plugin's empty folder in the tree.
       "**/.gitkeep"
+      # The tests project's own: its ruff lays them out (tests/moon.yml).
+      "tests/*.py"
       # Caches.
       ".devenv/**"
       ".moon/cache/**"
