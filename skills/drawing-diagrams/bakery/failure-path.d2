@@ -1,0 +1,41 @@
+# Failure path: the way it should go on top, and below each step what can break and what happens then.
+...@_style
+...@_project
+good: As it should go {
+  class: panel; left: 0; top: 0
+  pay: |md
+    **A customer pays**  
+    With a fingerprint
+  | {class: touch; left: 0; top: 0}
+  check: |md
+    **The shop checks it**  
+    Is the bread still there?
+  | {class: shop; left: 330; top: 0}
+  put: |md
+    **Stripe takes it**  
+    The card's number
+  | {class: stripe; left: 660; top: 0}
+  look: |md
+    **The bank is asked**  
+    Did the money come?
+  | {class: [site; hot]; left: 990; top: 0}
+  pay -> check -> put -> look: {class: decides}
+}
+bad: When it breaks {
+  class: elsewhere; left: 330; top: 250
+  gone: |md
+    **The bread is sold out**  
+    Nothing is charged
+  | {class: stop; left: 0; top: 0}
+  silent: |md
+    **No answer**  
+    Tried again for an hour
+  | {class: again; left: 330; top: 0}
+  missing: |md
+    **The money isn't there**  
+    The baker gets a card
+  | {class: bell; left: 660; top: 0}
+}
+good.check -> bad.gone: {class: refused}
+good.put -> bad.silent: {class: refused}
+good.look -> bad.missing: {class: refused}

@@ -1,0 +1,34 @@
+# The one look. What a thing is comes from _symbols; here is what a border and an arrow mean.
+...@_symbols
+# D2 writes the names in a sequence and the fields of a table in colours of its theme. These are ours.
+vars: {
+  d2-config: {
+    theme-overrides: {
+      N1: "#0e1116"; N2: "#5d6370"; N3: "#8a8f98"; N4: "#a9a69c"; N5: "#dedbd2"; N6: "#efede6"; N7: "#fffefb"
+      B1: "#5d6370"; B2: "#0e1116"; B3: "#e1eaf8"; B4: "#e1eaf8"; B5: "#efede6"; B6: "#efede6"
+      AA2: "#8a6a0c"; AA4: "#f4e9c8"; AA5: "#f4e9c8"; AB4: "#e6f2f3"; AB5: "#e6f2f3"
+    }
+  }
+}
+style: {fill: "#f7f6f2"}
+classes: {
+  # borders
+  panel: {label.near: top-left; style: {fill: "#efede6"; stroke: "#dedbd2"; stroke-width: 1; border-radius: 18; font-size: 16; bold: true; font-color: "#5d6370"}}
+  inside: {label.near: top-left; style: {fill: "#f7f6f2"; stroke: "#dedbd2"; stroke-width: 1; border-radius: 16; font-size: 16; bold: true; font-color: "#5d6370"}}
+  elsewhere: {label.near: top-left; style: {fill: transparent; stroke: "#a9a69c"; stroke-width: 1; stroke-dash: 5; border-radius: 18; font-size: 16; bold: true; font-color: "#5d6370"}}
+  sandbox: {label.near: top-left; style: {fill: "#e6f2f3"; stroke: "#0f7480"; stroke-width: 2; stroke-dash: 7; border-radius: 6; font-size: 16; bold: true; font-color: "#0f7480"}}
+  vault: {label.near: top-left; style: {fill: "#f4e9c8"; stroke: "#8a6a0c"; stroke-width: 2; double-border: true; border-radius: 8; font-size: 16; bold: true; font-color: "#8a6a0c"}}
+  # emphasis
+  hot: {style: {stroke: "#8a6a0c"; stroke-width: 2}}
+  later: {style: {fill: transparent; stroke: "#a9a69c"; stroke-dash: 5}}
+  many: {style.multiple: true}
+  # a question with two ways out
+  choice: {shape: diamond; label.near: center-center; width: 270; height: 140; style: {fill: "#fffefb"; stroke: "#8a6a0c"; stroke-width: 2; font-size: 17; bold: true; font-color: "#0e1116"}}
+  row: {shape: text; style: {font-size: 16; bold: true; font-color: "#5d6370"}}
+  # arrows
+  step: {style: {stroke: "#a9a69c"; stroke-width: 2; font-size: 15; font-color: "#5d6370"; italic: false; border-radius: 16}}
+  decides: {style: {stroke: "#8a6a0c"; stroke-width: 2; font-size: 15; bold: true; font-color: "#8a6a0c"; italic: false; border-radius: 16}}
+  moves: {style: {stroke: "#8a6a0c"; stroke-width: 2; stroke-dash: 5; animated: true; font-size: 15; bold: true; font-color: "#8a6a0c"; italic: false; border-radius: 16}}
+  copied: {style: {stroke: "#8a8f98"; stroke-width: 2; stroke-dash: 3; font-size: 15; font-color: "#5d6370"; italic: false; border-radius: 16}}
+  refused: {target-arrowhead: {shape: cross}; style: {stroke: "#b33a30"; stroke-width: 2; font-size: 15; bold: true; font-color: "#b33a30"; italic: false; border-radius: 16}}
+}

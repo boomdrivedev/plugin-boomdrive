@@ -1,0 +1,44 @@
+# Path: what happens from start to end, and who decides. The gold line is the one that counts.
+...@_style
+...@_project
+direction: right
+baker: The baker decides {
+  class: panel
+  wish: |md
+    **A wish**  
+    "Bread with walnuts"
+  | {class: wish; left: 0; top: 0}
+  recipe: |md
+    **A recipe**  
+    Written down, once
+  | {class: [recipe; hot]; left: 380; top: 0}
+  plan: |md
+    **A plan**  
+    For tomorrow's ovens
+  | {class: [plan; hot]; left: 760; top: 0}
+  sale: |md
+    **The sale**  
+    The door is opened
+  | {class: [shop; hot]; left: 1520; top: 0}
+}
+staff: The staff works {
+  class: inside
+  test: |md
+    **They try it out**  
+    Flour, hours, price
+  | {class: team; left: 0; top: 0}
+  bake: |md
+    **They bake**  
+    One oven for each batch
+  | {class: [oven; many]; left: 760; top: 0}
+  pack: |md
+    **They pack**  
+    Checked, one at a time
+  | {class: box; left: 1140; top: 0}
+}
+baker.wish -> staff.test: noted {class: step}
+staff.test -> baker.recipe: proposed {class: step}
+baker.recipe -> baker.plan: planned {class: decides}
+baker.plan -> staff.bake: started {class: moves}
+staff.bake -> staff.pack {class: moves}
+staff.pack -> baker.sale: ready {class: moves}
