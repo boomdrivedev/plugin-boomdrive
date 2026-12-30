@@ -61,6 +61,29 @@ let
   statix =
     assert pkgs.statix.version == "0.5.8-unstable-2026-07-17";
     pkgs.statix;
+
+  # The reader that flume reads a kind with, which tests:test runs, at weir's
+  # v0.9.0. To bump: the revision, then each hash from the mismatch the build
+  # reports.
+  weirRevision = "3907b073f1e2cd7fe52b1a5a6b0a511b19d90f18";
+  weir = pkgs.rustPlatform.buildRustPackage {
+    pname = "weir";
+    version = weirRevision;
+    src = pkgs.fetchFromGitHub {
+      owner = "boomdrivedev";
+      repo = "weir";
+      rev = weirRevision;
+      hash = "sha256-n8br4RyyFM3d0N93jy4IzmnrUb1T8E10JVsQ3bVW9XU=";
+    };
+    cargoHash = "sha256-sV68pAl5jnjoqENEHKCMng0G2RJkSawyTAtRIGJ4smM=";
+    env.WEIR_REVISION = weirRevision;
+    cargoBuildFlags = [
+      "--package"
+      "weir"
+    ];
+    doCheck = false;
+    meta.mainProgram = "weir";
+  };
 in
 {
   # The system tools are this file's, pinned by devenv.lock; moon is
@@ -68,13 +91,19 @@ in
   # entering the shell and activated by enterShell. A plugin ships only its
   # own program, and a repository pins each other tool that its own gate
   # runs (a-plugin-ships-only-its-own-program-and-a-repository-pins-each-other-tool):
-  # this one's gate runs treefmt and its formatters, statix and git. No
-  # check of its own runs openspec or boom, so it pins neither.
+  # this one's checks run treefmt and its formatters, statix, git, Python,
+  # ruff, mypy and weir. No check of its own runs openspec or boom, so it pins
+  # neither.
   packages = [
     pkgs.git
     proto
     # The root's lint (moon.yml).
     statix
+    # The tests project's checks (tests/moon.yml).
+    pkgs.python3
+    pkgs.ruff
+    pkgs.mypy
+    weir
   ];
 
   # moon's task archives (.moon/cache/outputs) are a link into the git common
