@@ -83,15 +83,19 @@ RULING = [{**AGENTS[0], **WEB, "skills": ["boom:proposing-claims"]}]
 EXPECTED: dict[str, dict[str, Any]] = {
     "research@6": kind("research", 6, **TALK),
     "research@7": kind("research", 7, **TALK, agents=TALKING),
+    "research@8": kind("research", 8, **TALK, agents=TALKING),
     "ruling@9": kind("ruling", 9, **RULE),
     "ruling@10": kind("ruling", 10, **RULE, agents=RULING),
+    "ruling@11": kind("ruling", 11, **RULE, agents=RULING),
 }
 # What weir check lists of each: the kind, then its stage.
 LISTED = {
     "research@6": ["research@6", "talk: claims, manual"],
     "research@7": ["research@7", "talk: claims, manual"],
+    "research@8": ["research@8", "talk: claims, manual"],
     "ruling@9": ["ruling@9", "rule: claims, manual"],
     "ruling@10": ["ruling@10", "rule: claims, manual"],
+    "ruling@11": ["ruling@11", "rule: claims, manual"],
 }
 
 
