@@ -1,0 +1,82 @@
+# The research elaboration kind of the source `boomdrive`: a talk about one
+# question, whose findings its agent proposes to Boom. Research is a drive's
+# default elaboration kind
+# (a-drive-starts-with-boomdrives-elaboration-kinds-and-research-is-its-default).
+# The person reads and answers the talk on the drive's page, since a drive's
+# flume opens no terminal: the agent asks by stopping short, everything in
+# one set, and the answers start the talk again with their words, for which
+# the prompt has a place (no-agent-stops-at-a-prompt-no-member-sees,
+# each-wait-names-whom-or-what-it-waits-on).
+# What ends its one stage, the talk, is the person's answer in Boom, and no
+# word that the talk is done. The stage delivers claims and its policy is
+# manual: an accept ends it, a send back resumes its session with the notes,
+# and a drop drops the place. Its prompt says which kinds of claim it
+# proposes (a-stages-end-takes-the-policy-auto-or-manual,
+# an-elaboration-is-a-flume-kind-that-proposes-claims-to-boom).
+# The talk settles a question, so its `context` lists the goals, every rule of
+# its repository, the intent and the brief, in that order
+# (a-stage-that-plans-designs-or-judges-starts-with-every-rule-of-its-repository,
+# a-stage-that-plans-holds-the-context-and-a-stage-that-builds-from-a-plan-holds-the-plan).
+# A kind of stages gives its `context` in its one agent's table, the one place
+# where flume reads it, and flume then takes the brief from the list alone, so
+# the prompt places none
+# (a-launched-session-starts-with-what-its-stage-its-repository-and-its-work-name).
+# The talk hibernates once idle, and the host gives the time it waits,
+# the prompt cache's lifetime of the agent's account, so the package gives
+# none (an-elaborations-talk-hibernates-once-idle-past-its-prompt-caches-lifetime).
+# Its agent runs in full (no-agent-stops-at-a-prompt-no-member-sees), and
+# the kind names no model. The talk sets Claude Code's autoCompactWindow,
+# the tokens at which its session compacts, for itself alone: 600000, the
+# window of a stage that judges, compares or talks with the person, where
+# one that builds sets 400000. The kind lands nothing: its findings are
+# Boom's, and it starts on a repository that could not be made ready, since
+# a talk builds nothing.
+# The talk draws, so its `skills` names the guide for diagrams, which flume
+# looks for in the repository's own .claude/skills. It proposes claims and
+# writes narratives and outlines, so `skills` names Boom's two skills for them
+# too, which Boom's own plugin brings
+# (booms-plugin-teaches-an-agent-to-use-boom-and-flumes-kinds-load-its-skills).
+# Where a skill isn't there, the talk starts without it, and the prompt says
+# what to draw with then
+# (a-launched-session-starts-with-what-its-stage-its-repository-and-its-work-name).
+# A session holds no tool and no sub-agent that its kind doesn't name, beyond
+# what every stage has. The talk reads the web, so its `tools` names search and
+# fetch, and it can hand reading on, so its `subagents` names general-purpose
+# (a-launched-session-starts-with-what-its-stage-its-repository-and-its-work-name).
+# The kind reads by its name: weir's form of a kind of stages has no title
+# and no label, and flume refuses a key that the form lacks
+# (a-settings-file-with-a-key-that-its-tool-does-not-know-is-refused).
+
+[kinds.research]
+version = 8
+branch = "research"
+starts_unready = true
+lands = false
+
+[[kinds.research.stages]]
+name = "talk"
+prompt = "prompts/talk.md"
+policy = "manual"
+deliverables = ["claims"]
+hibernate = true
+agents = [
+  { mode = "full", skills = [
+    "drawing-diagrams",
+    "boom:proposing-claims",
+    "boom:writing-narratives",
+  ], tools = [
+    "search",
+    "fetch",
+  ], subagents = [
+    "general-purpose",
+  ], context = [
+    "goals",
+    { from = "boom", of = "repository", kinds = [
+      "invariant",
+      "decision",
+      "assumption",
+    ] },
+    "intent",
+    "brief",
+  ], programs = { claude = { settings = { autoCompactWindow = 600000 } } } },
+]
