@@ -16,10 +16,26 @@ _: {
       "*.lock"
       # Lists in gitignore syntax.
       ".gitignore"
-      # The empty marker that keeps the plugin's empty folder in the tree.
-      "**/.gitkeep"
+      # The presets, byte for byte as a person signed them: taplo would undo
+      # their aligned keys and break their longer lists over lines.
+      "boom/presets/*.toml"
       # The tests project's own: its ruff lays them out (tests/moon.yml).
       "tests/*.py"
+      # The skill's programs and their settings: the project's own biome lays
+      # them out (skills/drawing-diagrams/moon.yml).
+      "skills/drawing-diagrams/*.mjs"
+      "skills/drawing-diagrams/*.json"
+      "skills/drawing-diagrams/bakery/things.json"
+      # The drawings' sources: the gate holds no formatter of D2, and two of
+      # them, _symbols.d2 and _project.d2, are symbols.mjs's own layout.
+      "*.d2"
+      # The pictures, as draw.mjs writes them.
+      "*.svg"
+      # The guide's font, and the licences of the font and of the icons, each
+      # as its owner gives it.
+      "*.ttf"
+      "skills/drawing-diagrams/fonts/OFL.txt"
+      "skills/drawing-diagrams/LICENSE-lucide.txt"
       # Caches.
       ".devenv/**"
       ".moon/cache/**"

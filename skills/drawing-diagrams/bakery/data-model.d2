@@ -1,0 +1,52 @@
+# Data model: what is kept, and what belongs to what.
+...@_style
+...@_project
+customer: {
+  shape: sql-table; left: 0; top: 0
+  style: {fill: "#2f5fa7"; stroke: "#fffefb"; font-color: "#fffefb"; border-radius: 12; font-size: 18}
+  id: uuid {constraint: primary-key}
+  name: text
+  phone: text
+}
+order: {
+  shape: sql-table; left: 400; top: 0
+  style: {fill: "#8a6a0c"; stroke: "#fffefb"; font-color: "#fffefb"; border-radius: 12; font-size: 18}
+  number: integer {constraint: primary-key}
+  customer: uuid {constraint: foreign-key}
+  day: date
+  paid_with: text
+}
+line: {
+  shape: sql-table; left: 800; top: 0
+  style: {fill: "#6a4aa3"; stroke: "#fffefb"; font-color: "#fffefb"; border-radius: 12; font-size: 18}
+  id: uuid {constraint: primary-key}
+  order: integer {constraint: foreign-key}
+  bread: text
+}
+loaf: {
+  shape: sql-table; left: 1200; top: 0
+  style: {fill: "#0f7480"; stroke: "#fffefb"; font-color: "#fffefb"; border-radius: 12; font-size: 18}
+  id: uuid {constraint: primary-key}
+  line: uuid {constraint: foreign-key}
+  batch: uuid {constraint: foreign-key}
+  weight: grams
+}
+batch: {
+  shape: sql-table; left: 1200; top: 290
+  style: {fill: "#b3551c"; stroke: "#fffefb"; font-color: "#fffefb"; border-radius: 12; font-size: 18}
+  id: uuid {constraint: primary-key}
+  oven: text
+  baked_at: time
+}
+check: {
+  shape: sql-table; left: 800; top: 290
+  style: {fill: "#2b7d55"; stroke: "#fffefb"; font-color: "#fffefb"; border-radius: 12; font-size: 18}
+  number: integer {constraint: primary-key}
+  batch: uuid {constraint: foreign-key}
+  result: text
+}
+customer -> order.customer: places {class: step; target-arrowhead.shape: cf-many; source-arrowhead.shape: cf-one-required}
+order -> line.order: {class: step; target-arrowhead.shape: cf-many; source-arrowhead.shape: cf-one-required}
+line -> loaf.line: {class: step; target-arrowhead.shape: cf-many-required; source-arrowhead.shape: cf-one-required}
+batch -> loaf.batch: bakes {class: step; target-arrowhead.shape: cf-many-required; source-arrowhead.shape: cf-one-required}
+batch -> check.batch: tasted in {class: copied; target-arrowhead.shape: cf-many}

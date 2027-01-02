@@ -1,0 +1,66 @@
+# Where it runs, laid out as boxes in boxes: which program lives in what, and which walls a line crosses.
+...@_style
+...@_project
+baker: |md
+  **The baker**  
+  At the counter, or at home
+| {class: person; left: 0; top: 110}
+computer: The bakery's computer {
+  class: panel; left: 400; top: 0
+  shop: The shop's program {
+    class: inside; left: 0; top: 0
+    page: |md
+      **The page**  
+      The orders of the day
+    | {class: [page; hot]; left: 0; top: 0}
+    orders: |md
+      **The order book**  
+      One file, its tables
+    | {class: store; left: 0; top: 150}
+    page <-> orders: {class: step}
+  }
+  tills: The counter {
+    class: inside; left: 0; top: 390
+    till: |md
+      **Till, scales, printer**  
+      Each writes its own book
+    | {class: till; left: 0; top: 0}
+  }
+  guests: Sandbox for each guest {
+    class: [sandbox; many]; left: 450; top: 0
+    menu: |md
+      **The menu**  
+      Shows today's breads
+    | {class: page; left: 0; top: 0}
+    copy: |md
+      **A copy of the prices**  
+      Never the book itself
+    | {class: files; left: 0; top: 150}
+    menu -> copy: {class: step}
+  }
+  safe: The safe {
+    class: vault; left: 450; top: 390
+    key: |md
+      **The till's key**  
+      Never leaves it
+    | {class: key; left: 0; top: 0}
+  }
+  tills.till -> shop.orders: copied {class: copied}
+  tills.till -> guests: starts {class: moves}
+  tills.till -> safe.key: signs with {class: decides}
+  guests.menu -> safe: no key {class: refused}
+}
+net: Elsewhere {
+  class: elsewhere; left: 1420; top: 100
+  guest: |md
+    **A guest's phone**  
+    Asks for the menu
+  | {class: phone; left: 0; top: 0}
+  stripe: |md
+    **Stripe**  
+    Takes the money
+  | {class: stripe; left: 0; top: 250}
+}
+baker -> computer.shop.page: decides {class: decides}
+computer.guests.menu <-> net.guest: {class: step}
+computer.tills -> net.stripe: charges cards {class: moves}

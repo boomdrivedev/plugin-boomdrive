@@ -1,0 +1,32 @@
+# Context: the system as one box, among the people and the systems around it.
+...@_style
+...@_project
+baker: |md
+  **The baker**  
+  Decides what is baked
+| {class: person; left: 0; top: 0}
+team: |md
+  **The staff**  
+  Pack and sell
+| {class: team; left: 0; top: 190}
+shop: |md
+  **The bakery's shop**  
+  From an order to the door
+| {class: shop; left: 460; top: 79}
+stripe: |md
+  **Stripe**  
+  Takes the money
+| {class: stripe; left: 990; top: 0}
+mill: |md
+  **The mill**  
+  Brings the flour
+| {class: mill; left: 990; top: 190}
+second: |md
+  **A second shop**  
+  If the first one grows
+| {class: [shop; later]; left: 494; top: 330}
+baker -> shop: sets menu and prices {class: decides}
+team -> shop: takes orders {class: step}
+shop -> stripe: charges cards {class: step}
+shop -> mill: orders flour {class: moves}
+shop -> second: sends bread {class: copied}

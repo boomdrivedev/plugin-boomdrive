@@ -1,0 +1,41 @@
+# How two tills stay the same: each writes its own book, and the shop in the cloud passes on what is new.
+...@_style
+...@_project
+counter: At the counter {
+  class: panel; left: 0; top: 0
+  till: |md
+    **The till**  
+    A sale, by the seller
+  | {class: till; left: 0; top: 0}
+  book: |md
+    **The till's book**  
+    Only ever added to
+  | {class: [book; hot]; left: 0; top: 160}
+  till -> book: writes {class: step}
+}
+shop: The shop online {
+  class: panel; left: 520; top: 0
+  page: |md
+    **The page**  
+    In any browser
+  | {class: page; left: 0; top: 0}
+  all: |md
+    **The shop's books**  
+    Hold every sale
+  | {class: store; left: 0; top: 160}
+  all -> page: shows {class: step}
+}
+van: In the van {
+  class: panel; left: 1040; top: 0
+  till: |md
+    **The driver's till**  
+    On a phone
+  | {class: phone; left: 0; top: 0}
+  book: |md
+    **The same book**  
+    Works without a network
+  | {class: book; left: 0; top: 160}
+  book -> till: shows {class: step}
+}
+counter.book <-> shop.all: syncs {class: moves}
+shop.all <-> van.book: syncs {class: moves}

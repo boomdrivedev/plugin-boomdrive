@@ -1,0 +1,93 @@
+# boomdrive/maintenance
+# People rely on it, and it is meant to get fixes alone. A person reads each plan before it is built, and stable waits three days on beta.
+format        = 4
+testing_tier  = "standard"
+planning_tier = "manual"
+
+# A site, documents, or a tool that nobody else needs.
+[tier.low.submit]
+require = ["#check-static", "#check-unit"]
+
+[tier.low.bolt]
+require = ["#check-static"]
+policy = "auto"
+
+[tier.low.main]
+require = ["#check-static", "#check-unit"]
+policy = "auto"
+
+[tier.low.beta]
+policy = "auto"
+
+[tier.low.stable]
+policy = "auto"
+
+[tier.low.deploy]
+require = ["#check-smoke"]
+policy = "auto"
+
+[tier.low.flaky]
+reads = "quarantine"
+policy = "auto"
+
+
+# Most code.
+[tier.standard.submit]
+require = ["#check-static", "#check-unit", "#check-subcutaneous"]
+
+[tier.standard.bolt]
+require = ["#check-static", "#check-unit"]
+policy = "auto"
+
+[tier.standard.main]
+require = ["#check-static", "#check-unit", "#check-subcutaneous"]
+policy = "auto"
+
+[tier.standard.beta]
+policy = "auto"
+
+[tier.standard.stable]
+require = ["#check-contract", "#check-e2e", "#check-ui"]
+policy = "manual"
+soak_time = "3d"
+
+[tier.standard.deploy]
+require = ["#check-smoke"]
+policy = "auto"
+canary = true
+soak_time = "1h"
+
+[tier.standard.flaky]
+reads = "quarantine"
+policy = "auto"
+
+
+# Code that keeps money, data, security or signing.
+[tier.critical.submit]
+require = ["#check-static", "#check-unit", "#check-subcutaneous"]
+
+[tier.critical.bolt]
+require = ["#check-static", "#check-unit", "#check-subcutaneous"]
+policy = "auto"
+
+[tier.critical.main]
+require = ["#check-static", "#check-unit", "#check-subcutaneous", "#check-contract", "#check-e2e"]
+policy = "auto"
+
+[tier.critical.beta]
+policy = "auto"
+
+[tier.critical.stable]
+require = ["#check-contract", "#check-e2e", "#check-ui"]
+policy = "manual"
+soak_time = "3d"
+
+[tier.critical.deploy]
+require = ["#check-smoke"]
+policy = "auto"
+canary = true
+soak_time = "4h"
+
+[tier.critical.flaky]
+reads = "quarantine"
+policy = "manual"

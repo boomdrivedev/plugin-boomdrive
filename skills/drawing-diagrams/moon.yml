@@ -1,0 +1,25 @@
+$schema: 'https://moonrepo.dev/schemas/project.json'
+
+# The programs of the skill drawing-diagrams, which an agent runs where the skill
+# is installed. Their tests are tests/test_drawings.py, in the project tests.
+language: 'javascript'
+layer: 'tool'
+
+fileGroups:
+  sources: ['*.mjs', '*.json', 'bakery/things.json']
+  pins: ['/devenv.nix', '/devenv.lock']
+
+tasks:
+  format:
+    command: 'biome format .'
+    inputs: ['@group(sources)', '@group(pins)']
+    tags: [check-fast, check-static]
+  lint:
+    command: 'biome lint --error-on-warnings .'
+    inputs: ['@group(sources)', '@group(pins)']
+    tags: [check-fast, check-static]
+  # Node's own types come from the shell: no check installs a package.
+  typecheck:
+    script: 'tsc --project . --typeRoots "$DRAWING_MODULES/@types"'
+    inputs: ['@group(sources)', '@group(pins)']
+    tags: [check-fast, check-static]

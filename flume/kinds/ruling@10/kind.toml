@@ -1,0 +1,66 @@
+# The ruling elaboration kind of the source `boomdrive`: one intent or several
+# whose signals already state their rules, each drafted as a claim, or a new
+# version of a claim, of its own, all in one agent turn with no conversation
+# (a-ruling-proposes-each-rule-that-the-words-state-or-stops-short).
+# Its one stage delivers claims, which flume reads in Boom, so the branch
+# holds nothing of it (each-deliverable-is-one-of-seven-forms-read-where-it-lives).
+# Its policy is manual: the person's answers in Boom end it once no version
+# waits. Accepts alone end the stage, a send back of any rule resumes its
+# session with the notes, and drops alone drop the place (a-stages-end-takes-the-policy-auto-or-manual,
+# an-elaboration-is-a-flume-kind-that-proposes-claims-to-boom).
+# Its prompt says which kinds of claim it proposes, those that a rule can
+# be, and no narrative and no outline
+# (an-elaboration-ends-with-its-findings-in-boom).
+# The stage judges a signal against what stands, so its `context` lists the
+# goals, every rule of its repository, the intent and the brief, in that order
+# (a-stage-that-plans-designs-or-judges-starts-with-every-rule-of-its-repository,
+# a-stage-that-plans-holds-the-context-and-a-stage-that-builds-from-a-plan-holds-the-plan).
+# A kind of stages gives its `context` in its one agent's table, the one place
+# where flume reads it, and flume then takes the brief from the list alone, so
+# the prompt places none
+# (a-launched-session-starts-with-what-its-stage-its-repository-and-its-work-name).
+# Its agent runs in full (no-agent-stops-at-a-prompt-no-member-sees), and
+# the kind names no model. The stage sets Claude Code's autoCompactWindow,
+# the tokens at which its session compacts, for itself alone: 600000, the
+# window of a stage that judges, compares or talks with the person, where
+# one that builds sets 400000. The kind lands nothing, and it starts on a
+# repository that could not be made ready, since a ruling builds nothing.
+# A session holds no tool that its kind doesn't name, beyond what every stage
+# has. The prompt says never to ask what the web can tell, so `tools` names
+# search and fetch. The stage proposes claims and writes no narrative, so its
+# `skills` names Boom's skill for claims alone, which Boom's own plugin brings
+# (booms-plugin-teaches-an-agent-to-use-boom-and-flumes-kinds-load-its-skills).
+# Where it isn't there, the stage starts without it. It names no sub-agent
+# (a-launched-session-starts-with-what-its-stage-its-repository-and-its-work-name).
+# The kind reads by its name: weir's form of a kind of stages has no title
+# and no label, and flume refuses a key that the form lacks
+# (a-settings-file-with-a-key-that-its-tool-does-not-know-is-refused).
+
+[kinds.ruling]
+version = 10
+branch = "ruling"
+starts_unready = true
+lands = false
+
+[[kinds.ruling.stages]]
+name = "rule"
+prompt = "prompts/rule.md"
+policy = "manual"
+deliverables = ["claims"]
+agents = [
+  { mode = "full", skills = [
+    "boom:proposing-claims",
+  ], tools = [
+    "search",
+    "fetch",
+  ], context = [
+    "goals",
+    { from = "boom", of = "repository", kinds = [
+      "invariant",
+      "decision",
+      "assumption",
+    ] },
+    "intent",
+    "brief",
+  ], programs = { claude = { settings = { autoCompactWindow = 600000 } } } },
+]

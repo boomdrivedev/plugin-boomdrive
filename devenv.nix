@@ -84,6 +84,43 @@ let
     doCheck = false;
     meta.mainProgram = "weir";
   };
+
+  # The packages that the programs of skills/drawing-diagrams/ load, at the
+  # versions and hashes of its package-lock.json, and Node's types for their
+  # type check. No check installs a package, since the gate's sandbox reaches no
+  # network. None of them needs another package. To bump: the version in
+  # package.json, then `npm install --package-lock-only` in that folder.
+  drawingModules =
+    let
+      locked = (lib.importJSON ./skills/drawing-diagrams/package-lock.json).packages;
+      packages =
+        lib.mapAttrs' (path: lib.nameValuePair (lib.removePrefix "node_modules/" path)) (
+          removeAttrs locked [ "" ]
+        )
+        // {
+          "@types/node" = {
+            version = "24.19.5";
+            integrity = "sha512-ec/rFZqAUZi/EC7ULlCz+5PA1LhVyJRuKosNWxIwxqmTBl2s3HrNfHePxJboPKzzjPl4POoSp1b0bSyrjz2sRQ==";
+          };
+        };
+    in
+    pkgs.linkFarm "drawing-modules" (
+      lib.mapAttrs (
+        name:
+        { version, integrity, ... }:
+        pkgs.runCommand "${baseNameOf name}-${version}"
+          {
+            src = pkgs.fetchurl {
+              url = "https://registry.npmjs.org/${name}/-/${baseNameOf name}-${version}.tgz";
+              hash = integrity;
+            };
+          }
+          ''
+            mkdir $out
+            tar -xzf $src --strip-components=1 -C $out
+          ''
+      ) packages
+    );
 in
 {
   # The system tools are this file's, pinned by devenv.lock; moon is
@@ -92,7 +129,7 @@ in
   # own program, and a repository pins each other tool that its own gate
   # runs (a-plugin-ships-only-its-own-program-and-a-repository-pins-each-other-tool):
   # this one's checks run treefmt and its formatters, statix, git, Python,
-  # ruff, mypy and weir. No check of its own runs openspec or boom, so it pins
+  # ruff, mypy, weir, biome, tsc and Node. No check of its own runs openspec or boom, so it pins
   # neither.
   packages = [
     pkgs.git
@@ -104,7 +141,24 @@ in
     pkgs.ruff
     pkgs.mypy
     weir
+    # The checks of the skill's programs (skills/drawing-diagrams/moon.yml), and
+    # Node, which tests:test runs them with.
+    pkgs.biome
+    pkgs.typescript
+    pkgs.nodejs_24
   ];
+
+  env = {
+    # Where the skill's programs find their packages, in place of the cache that
+    # its SKILL.md names.
+    DRAWING_MODULES = "${drawingModules}";
+
+    # moon's maker is called titon now, and moon's and proto's plugins come from
+    # there: the older address refuses them. Each line goes once the version
+    # pinned here asks titon by itself, moon's in .prototools and proto's above.
+    MOON_BUILTIN_REGISTRY_NAMESPACE = "titon";
+    PROTO_BUILTIN_REGISTRY_NAMESPACE = "titon";
+  };
 
   # moon's task archives (.moon/cache/outputs) are a link into the git common
   # dir, so every worktree shares them. The rest of .moon/cache records the

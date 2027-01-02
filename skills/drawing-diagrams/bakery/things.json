@@ -1,0 +1,15 @@
+{
+  "oven": ["chef-hat", "red"],
+  "van": ["truck", "teal"],
+  "stripe": ["si:stripe", "gray"],
+  "shop": ["store", "blue"],
+  "till": ["calculator", "orange"],
+  "recipe": ["book-open", "gold"],
+  "plan": ["list-checks", "violet"],
+  "box": ["package", "orange"],
+  "book": ["scroll", "violet"],
+  "mill": ["wheat", "gold"],
+  "wish": ["message-square-plus", "blue"],
+  "version": ["tag", "green"],
+  "channel": ["radio-tower", "blue"]
+}

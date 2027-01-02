@@ -1,0 +1,33 @@
+# Context map: the parts of the system, and what each hands to the next.
+...@_style
+...@_project
+shop: |md
+  **The shop**  
+  Menu, basket, order
+| {class: shop; left: 0; top: 0}
+recipes: |md
+  **Recipes**  
+  Recipe, portion, price
+| {class: [recipe; hot]; left: 520; top: 0}
+plan: |md
+  **Planning**  
+  Day, batch, hour
+| {class: plan; left: 1040; top: 0}
+baking: |md
+  **Baking**  
+  Oven, tray, loaf
+| {class: oven; left: 1040; top: 230}
+packing: |md
+  **Packing**  
+  Box, label, check
+| {class: box; left: 520; top: 230}
+delivery: |md
+  **Delivery**  
+  Route, stop, receipt
+| {class: van; left: 0; top: 230}
+shop -> recipes: an order {class: step}
+recipes -> plan: what it takes {class: decides}
+plan -> baking: a batch {class: decides}
+baking -> packing: warm bread {class: step}
+packing -> delivery: a box {class: step}
+delivery -> shop: what came back {class: copied}

@@ -1,0 +1,43 @@
+# Trust boundary, laid out as rings: the deeper, the fewer get in.
+...@_style
+...@_project
+out: Anyone on the street {
+  class: elsewhere
+  lost: |md
+    **A lost phone**  
+    Signed in last week
+  | {class: phone}
+  team: The staff, signed in {
+    class: panel
+    seller: |md
+      **A seller**  
+      Sells, answers questions
+    | {class: person}
+    computer: The bakery's computer {
+      class: inside
+      guests: Sandbox for guests {
+        class: sandbox
+        menu: |md
+          **The menu**  
+          Shows today's breads
+        | {class: page}
+      }
+      vault: The safe {
+        class: vault
+        key: |md
+          **The till's key**  
+          Signs each payment
+        | {class: key}
+      }
+      till: |md
+        **The till**  
+        Sells, charges, prints
+      | {class: till}
+      guests.menu -> vault: no key {class: refused}
+      till -> vault.key: signs with {class: decides}
+      till -> guests: starts {class: moves}
+    }
+    seller -> computer: what the role allows {class: step}
+  }
+  lost -> team: refused {class: refused}
+}

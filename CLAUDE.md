@@ -1,10 +1,12 @@
 # plugin-boomdrive
 
 plugin-boomdrive is the core Boomdrive plugin `boomdrive`: the policy
-library, and the flume kinds that run no tool's own program. It gives
-the family's test policy presets, `boomdrive/prototype` for a system that
-no one else runs and `boomdrive/recommended` for a system that people
-use, each a policy that a repository's policy file extends as
+library, the flume kinds that run no tool's own program, and the skill by
+which each agent draws. It gives
+the family's five test policy presets, `boomdrive/prototype` for a system that
+only its makers use, `boomdrive/early-access`, `boomdrive/production` for a
+system that people rely on, `boomdrive/maintenance` and `boomdrive/regulated`,
+each a policy that a repository's policy file extends as
 `boomdrive/<preset>@<version>`, at this repository's tag
 (`the-policy-library-is-the-core-plugin-boomdrive-in-a-repository-of-its-own`,
 `a-preset-is-a-policy-that-a-repository-extends`). Boom alone reads a
@@ -17,15 +19,30 @@ from the plugin template
 Each part lies in a folder named for the tool that reads it, and the
 plugin holds no manifest
 (`a-plugin-gives-each-part-under-a-name-one-tool-owns`): its presets are
-Boom's, in `boom/presets/<name>.toml`, and its kinds are flume's, in
-`flume/kinds/<kind>@<version>/`. It holds no script and no schema. The
-presets are designed, not built: `boom/presets/` holds only a `.gitkeep`.
+Boom's, in `boom/presets/<name>.toml`, its kinds are flume's, in
+`flume/kinds/<kind>@<version>/`, and its skill is each agent's, in
+`skills/drawing-diagrams/`. It holds no schema, and no script but the
+skill's programs. A
+preset stays byte for byte as a person signed it, so treefmt passes it over.
 
 The kinds are `boomdrive/research` and `boomdrive/ruling`
 (`a-kind-lies-with-the-tool-whose-program-it-runs-else-in-the-core-plugin`).
+Whoever writes a kind's next version takes the shared text on how an agent
+asks a person, `prompts/how-to-ask.md`, word for word as it stands then
+(`a-question-has-one-form-in-each-store-and-on-each-page`).
+`prompts/` holds the text that the kinds share, and no tool reads it.
 A change to a published kind's `kind.toml` or prompt is a new version, in
 a folder of its own: flume refuses a locked version whose content changed
 (`a-kinds-content-matches-its-locks-hash-at-each-launch`).
+
+The skill is the one guide by which an agent draws
+(`each-diagram-that-an-agent-draws-follows-the-one-guide`). This repository
+is public: an example shows the made-up bakery of `bakery/`, never a real
+case, and a project's own symbols, ours among them, stay in that project's
+repository. After a change of `symbols.mjs`, the style, a drawing or
+`bakery/things.json`, write the symbols and the pictures again with the
+programs, as `SKILL.md` says; `DRAWING_MODULES` is set in the shell. A new
+font, icon set or package goes into the README's table with its licence.
 
 ## The design
 
@@ -87,14 +104,16 @@ for the projects a candidate affects: no test runs in a gate (the user,
 
 | tag | what | who requires it |
 |---|---|---|
-| `check-static` | the root's format (treefmt, each formatter `treefmt.nix` configures) and lint (statix over the Nix); the tests' format and lint (ruff) and type check (mypy) | main and `bolt/*` |
-| `check-fast` | the same, and the tests of the kinds, which read each package through weir | no gate |
+| `check-static` | the root's format (treefmt, each formatter `treefmt.nix` configures) and lint (statix over the Nix); the tests' format and lint (ruff) and type check (mypy); the skill's programs' format and lint (biome) and type check (tsc) | main and `bolt/*` |
+| `check-fast` | the same, and the tests of the presets, of the kinds, which read each package through weir, and of the skill's programs, which run them with Node | no gate |
 
 Run the gate's checks through sluice, so the agents on this host take
 turns under its bound: once your work is committed, `sluice exec main`
 for the gate's checks, and `sluice exec main -- moon run root:<task>`
 for one task. Then submit. `.moon/workspace.yml` lists the projects,
-`root` and `tests` (`tests/`, the tests of `flume/kinds/`): a folder of
+`root`, `drawing-diagrams` (`skills/drawing-diagrams/`, the skill's
+programs) and `tests` (`tests/`, the tests of `boom/presets/`, of
+`flume/kinds/` and of those programs): a folder of
 the plugin's becomes a project of its own once it holds code with checks
 of its own.
 `sluice exec main -- moon run :#check-static` runs what the gate
