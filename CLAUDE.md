@@ -35,6 +35,10 @@ A change to a published kind's `kind.toml` or prompt is a new version, in
 a folder of its own: flume refuses a locked version whose content changed
 (`a-kinds-content-matches-its-locks-hash-at-each-launch`).
 
+What the plugin teaches an agent is behavior that its users meet, so a change
+of it is an OpenSpec change, in `openspec/`. What stood here before the first
+change has no spec: a change writes the specs of what it changes alone.
+
 The skill is the one guide by which an agent draws
 (`each-diagram-that-an-agent-draws-follows-the-one-guide`). This repository
 is public: an example shows the made-up bakery of `bakery/`, never a real

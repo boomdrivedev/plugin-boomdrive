@@ -16,6 +16,8 @@ _: {
       "*.lock"
       # Lists in gitignore syntax.
       ".gitignore"
+      # Empty files, which keep a folder in git.
+      "*.gitkeep"
       # The presets, byte for byte as a person signed them: taplo would undo
       # their aligned keys and break their longer lists over lines.
       "boom/presets/*.toml"

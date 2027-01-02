@@ -1,7 +1,8 @@
 # sluice gates every merge onto main: the checks moon tags, in the
 # plugin's devenv shell, main on GitHub as the sluice app lands it. Every
-# branch requires the tasks tagged check-static alone, each project's
-# format, lint and type check, for the projects a candidate affects: no
+# branch requires the tasks tagged check-static, each project's format,
+# lint and type check, for the projects a candidate affects, and
+# check-openspec, the specs and the open changes: no
 # test, and no nix or site build, runs in any gate of a boomdrive kit. The
 # layer's tag, check-fast, stays on its tasks for agents and people to run
 # by hand. Every merge into a bolt is gated on main's checks too, and the
@@ -26,7 +27,7 @@ ssh = "deneb ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHGx/Ip3yodP/Rg3DdMAjJXoYuBmMxT
 
 # A bolt is gated as main is, and trusts the replays main trusts.
 [branches."bolt/*"]
-required = ["#check-static"]
+required = ["#check-static", "#check-openspec"]
 trust = ["sessions"]
 parallel = 2
 batch = false
@@ -37,7 +38,7 @@ remote = "origin"
 # A replay counts on main only when a run that sessions signed recorded a
 # pass for its key: the cache also holds what open shells ran.
 [branches.main]
-required = ["#check-static"]
+required = ["#check-static", "#check-openspec"]
 trust = ["sessions"]
 parallel = 2
 batch = false
