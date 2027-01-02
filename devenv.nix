@@ -2,6 +2,7 @@
   pkgs,
   lib,
   config,
+  inputs,
   ...
 }:
 
@@ -121,6 +122,26 @@ let
           ''
       ) packages
     );
+
+  # As weir's devenv.nix pins it, with .claude/'s skills and commands, weir's too.
+  openspecVersion = "1.14.3";
+  openspec = pkgs.openspec.overrideAttrs (
+    finalAttrs: _: {
+      version = openspecVersion;
+      src = pkgs.fetchFromGitHub {
+        owner = "Fission-AI";
+        repo = "OpenSpec";
+        tag = "v${finalAttrs.version}";
+        hash = "sha256-tdTX0nkDe/aNZgLckh6/B6BtoSb40w0Y5qzg+d1LjHU=";
+      };
+      pnpmDeps = pkgs.fetchPnpmDeps {
+        inherit (finalAttrs) pname version src;
+        pnpm = pkgs.pnpm_10;
+        fetcherVersion = 3;
+        hash = "sha256-fKm4sBdTDeQfIiE0k301jtRbiuJrBE7YIEBu8RZxuXI=";
+      };
+    }
+  );
 in
 {
   # The system tools are this file's, pinned by devenv.lock; moon is
@@ -129,8 +150,8 @@ in
   # own program, and a repository pins each other tool that its own gate
   # runs (a-plugin-ships-only-its-own-program-and-a-repository-pins-each-other-tool):
   # this one's checks run treefmt and its formatters, statix, git, Python,
-  # ruff, mypy, weir, biome, tsc and Node. No check of its own runs openspec or boom, so it pins
-  # neither.
+  # ruff, mypy, weir, biome, tsc, Node, openspec and check-openspec. No check of
+  # its own runs boom, so it doesn't pin that.
   packages = [
     pkgs.git
     proto
@@ -146,6 +167,9 @@ in
     pkgs.biome
     pkgs.typescript
     pkgs.nodejs_24
+    # The specs and the open changes (root:openspec).
+    openspec
+    inputs.plugin-openspec.packages.${pkgs.stdenv.hostPlatform.system}.check-openspec
   ];
 
   env = {

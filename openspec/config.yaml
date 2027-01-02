@@ -1,0 +1,44 @@
+schema: spec-driven
+
+context: |
+  plugin-boomdrive is the core Boomdrive plugin: the test policy presets
+  in boom/presets/, the flume kinds that run no tool's own program in
+  flume/kinds/, and the skill by which each agent draws, in
+  skills/drawing-diagrams/. What it teaches an agent is behavior that its
+  users meet, so a change of it is an OpenSpec change. CLAUDE.md names
+  each part and its rules.
+
+  The design is in Boom: the claims that bind this repository, which
+  `boom query --repository plugin-boomdrive` gives. Where this repository
+  and Boom disagree, Boom wins. An artifact that rests on a claim names
+  it and never restates it. A new rule or decision that guides other work
+  in its scope is proposed to Boom; what one change builds stays in its
+  OpenSpec change
+  (boom-holds-an-invariant-or-a-decision-only-where-it-guides-other-work).
+
+  What stood here before the first change has no spec. A change writes
+  the specs of what it changes, and no more.
+
+  This repository is public: an example shows the made-up bakery, never a
+  real project or a client.
+
+  Stack: TOML, Markdown, Python and JavaScript; devenv for the shell,
+  moon (through proto) for the checks and treefmt for formatting. Every
+  tool runs through the shell: devenv shell -- <command>. check-openspec
+  checks the specs and each open change as it would archive. sluice gates
+  every merge into a bolt and onto main on the layers that
+  .config/sluice.toml requires.
+
+  Commits: stage by pathspec and commit the paths you wrote; never -a,
+  never add . Conventional Commits subjects.
+
+rules:
+  specs:
+    - "A change alters a spec only through its own delta, and each scenario is one a moon task proves, or one that a reader of the text can check where the change is text alone."
+    - "Before you commit a change's specs, run `sluice exec <base> -- check-openspec`, where <base> is the branch that yours lands on, and fix each requirement that it refuses. A requirement, as the archive writes it, holds 500 characters or less."
+  design:
+    - "Name each claim in Boom that this design relies on. Where the design departs from a claim, name the claim and say why."
+  tasks:
+    - "Each task says what must be true and names the moon task that proves it. No task is a step done by hand, a deploy or work after the landing."
+    - "A change to a published kind or preset is a new version, in a folder or at a tag of its own."
+    - "A task that adds a file type has treefmt.nix claim it with a formatter or name it in an exclude, with its reason."
