@@ -148,9 +148,17 @@ in
     pkgs.nodejs_24
   ];
 
-  # Where the skill's programs find their packages, in place of the cache that
-  # its SKILL.md names.
-  env.DRAWING_MODULES = "${drawingModules}";
+  env = {
+    # Where the skill's programs find their packages, in place of the cache that
+    # its SKILL.md names.
+    DRAWING_MODULES = "${drawingModules}";
+
+    # moon's maker is called titon now, and moon's and proto's plugins come from
+    # there: the older address refuses them. Each line goes once the version
+    # pinned here asks titon by itself, moon's in .prototools and proto's above.
+    MOON_BUILTIN_REGISTRY_NAMESPACE = "titon";
+    PROTO_BUILTIN_REGISTRY_NAMESPACE = "titon";
+  };
 
   # moon's task archives (.moon/cache/outputs) are a link into the git common
   # dir, so every worktree shares them. The rest of .moon/cache records the

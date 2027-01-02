@@ -1,6 +1,6 @@
 # moon runs the plugin's checks: the root, holding what spans the tree,
 # drawing-diagrams, the programs of that skill, and tests, the tests of the
-# plugin's kinds and of those programs (each-part-is-a-moon-project). A
+# plugin's presets and kinds and of those programs (each-part-is-a-moon-project). A
 # folder of the plugin's becomes a project of its own once it holds code with
 # checks of its own. A branch's policy requires checks by tag
 # (.config/sluice.toml):
