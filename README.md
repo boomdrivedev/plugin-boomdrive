@@ -23,8 +23,8 @@ launch names one by its identity:
 
 | Kind | What it does |
 |---|---|
-| `boomdrive/research@8` | Settles an open question: its agent reads widely, asks in one set what only the person can say, and proposes what it finds to Boom. |
-| `boomdrive/ruling@11` | Drafts each rule that a person's words already state, and proposes them to Boom together. |
+| `boomdrive/research@9` | Settles an open question: its agent reads widely, asks in one set what only the person can say, and proposes what it finds to Boom. |
+| `boomdrive/ruling@12` | Drafts each rule that a person's words already state, and proposes them to Boom together. |
 
 An older version stays in its folder, unchanged, for whoever locked it.
 `prompts/how-to-ask.md` is the shared text on how an agent asks a person, and
@@ -34,11 +34,11 @@ They lie here since they run no tool's own program
 (`a-kind-lies-with-the-tool-whose-program-it-runs-else-in-the-core-plugin`).
 On a host, `~/.config/flume/sources/boomdrive.toml` gives the whole path
 of this repository's `flume/kinds` as its `kinds_dir`, and
-`flume kinds lock boomdrive/research@8` records the kind. The repository
+`flume kinds lock boomdrive/research@9` records the kind. The repository
 that the work is in declares the source `boom`, as `[context.boom]` in its
 `.config/flume.toml`.
 
-`boomdrive/research@8` and `boomdrive/ruling@11` need a flume newer than
+`boomdrive/research@9` and `boomdrive/ruling@12` need a flume newer than
 v0.73.0, or their agents can't ask: v0.73.0 has no `flume needs --set`. It
 also passes over a stage's `context` with no word, and the agent then starts
 without its brief.
@@ -49,7 +49,7 @@ both can read the web. Run them where that is acceptable. The older
 with a flume newer than v0.73.0 they can't read it.
 
 Boom's own plugin brings the skills `boom:proposing-claims`, which both name,
-and `boom:writing-narratives`, which `boomdrive/research@8` names too.
+and `boom:writing-narratives`, which `boomdrive/research@9` names too.
 
 ## How an agent draws
 
