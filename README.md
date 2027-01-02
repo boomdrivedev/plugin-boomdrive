@@ -5,9 +5,8 @@ The core Boomdrive plugin
 
 This repository is the core Boomdrive plugin `boomdrive`, made from the
 plugin template: the policy library, two kinds of work for flume, and the
-skill by which an agent draws. It gives the family's test policy presets, `boomdrive/prototype` and
-`boomdrive/recommended`, each a policy that a repository's policy file
-extends as
+skill by which an agent draws. It gives the family's five test policy
+presets, each a policy that a repository's policy file extends as
 `boomdrive/<preset>@<version>`, at this repository's tag. Each part lies
 in a folder named for the tool that reads it. Boom's narrative
 `how-a-drive-sets-its-test-policy` explains the design, with the claims
@@ -17,6 +16,17 @@ that it includes, among them
 `boom-checks-each-policy-and-the-format-is-a-schema-of-the-clouds-set`,
 `a-plugin-ships-only-its-own-program-and-a-repository-pins-each-other-tool`
 and `a-plugin-that-runs-its-tools-program-lives-in-the-tools-repository`.
+
+The presets lie in `boom/presets/`, each in policy format 4 with the tiers
+`low`, `standard` and `critical`:
+
+| Preset | For whom |
+|---|---|
+| `boomdrive/prototype` | Only the people who make it use it. |
+| `boomdrive/early-access` | People outside try it and know that it changes. |
+| `boomdrive/production` | People rely on it. |
+| `boomdrive/maintenance` | People rely on it, and it is meant to get fixes alone. |
+| `boomdrive/regulated` | Production, and an approval for each merge onto main. |
 
 The kinds lie in `flume/kinds/`, each version a package of its own, and a
 launch names one by its identity:
@@ -86,8 +96,7 @@ What it is made of, each with its licence:
 `package-lock.json` its hash, which `npm ci` checks. This repository holds no copy
 of them.
 
-**Status.** The two kinds and the skill are built. The presets are designed, not built:
-`boom/presets/`, where they go, holds only a `.gitkeep`. The parts follow
+**Status.** The five presets, the two kinds and the skill are built. The parts follow
 the plugin's claims in Boom, among them
 `a-plugin-gives-each-part-under-a-name-one-tool-owns`.
 
@@ -96,5 +105,5 @@ the plugin's claims in Boom, among them
 ```sh
 sluice exec main                            # the gate's checks, check-static
 sluice exec main -- moon run root:format    # one task
-sluice exec main -- moon run tests:test     # the kinds' and the skill's tests, in no gate
+sluice exec main -- moon run tests:test     # the presets', the kinds' and the skill's tests, in no gate
 ```

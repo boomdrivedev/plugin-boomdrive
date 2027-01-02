@@ -3,9 +3,10 @@
 plugin-boomdrive is the core Boomdrive plugin `boomdrive`: the policy
 library, the flume kinds that run no tool's own program, and the skill by
 which each agent draws. It gives
-the family's test policy presets, `boomdrive/prototype` for a system that
-no one else runs and `boomdrive/recommended` for a system that people
-use, each a policy that a repository's policy file extends as
+the family's five test policy presets, `boomdrive/prototype` for a system that
+only its makers use, `boomdrive/early-access`, `boomdrive/production` for a
+system that people rely on, `boomdrive/maintenance` and `boomdrive/regulated`,
+each a policy that a repository's policy file extends as
 `boomdrive/<preset>@<version>`, at this repository's tag
 (`the-policy-library-is-the-core-plugin-boomdrive-in-a-repository-of-its-own`,
 `a-preset-is-a-policy-that-a-repository-extends`). Boom alone reads a
@@ -21,8 +22,8 @@ plugin holds no manifest
 Boom's, in `boom/presets/<name>.toml`, its kinds are flume's, in
 `flume/kinds/<kind>@<version>/`, and its skill is each agent's, in
 `skills/drawing-diagrams/`. It holds no schema, and no script but the
-skill's programs. The
-presets are designed, not built: `boom/presets/` holds only a `.gitkeep`.
+skill's programs. A
+preset stays byte for byte as a person signed it, so treefmt passes it over.
 
 The kinds are `boomdrive/research` and `boomdrive/ruling`
 (`a-kind-lies-with-the-tool-whose-program-it-runs-else-in-the-core-plugin`).
@@ -104,15 +105,15 @@ for the projects a candidate affects: no test runs in a gate (the user,
 | tag | what | who requires it |
 |---|---|---|
 | `check-static` | the root's format (treefmt, each formatter `treefmt.nix` configures) and lint (statix over the Nix); the tests' format and lint (ruff) and type check (mypy); the skill's programs' format and lint (biome) and type check (tsc) | main and `bolt/*` |
-| `check-fast` | the same, and the tests of the kinds, which read each package through weir, and of the skill's programs, which run them with Node | no gate |
+| `check-fast` | the same, and the tests of the presets, of the kinds, which read each package through weir, and of the skill's programs, which run them with Node | no gate |
 
 Run the gate's checks through sluice, so the agents on this host take
 turns under its bound: once your work is committed, `sluice exec main`
 for the gate's checks, and `sluice exec main -- moon run root:<task>`
 for one task. Then submit. `.moon/workspace.yml` lists the projects,
 `root`, `drawing-diagrams` (`skills/drawing-diagrams/`, the skill's
-programs) and `tests` (`tests/`, the tests of `flume/kinds/` and of those
-programs): a folder of
+programs) and `tests` (`tests/`, the tests of `boom/presets/`, of
+`flume/kinds/` and of those programs): a folder of
 the plugin's becomes a project of its own once it holds code with checks
 of its own.
 `sluice exec main -- moon run :#check-static` runs what the gate

@@ -16,8 +16,9 @@ _: {
       "*.lock"
       # Lists in gitignore syntax.
       ".gitignore"
-      # The empty marker that keeps the plugin's empty folder in the tree.
-      "**/.gitkeep"
+      # The presets, byte for byte as a person signed them: taplo would undo
+      # their aligned keys and break their longer lists over lines.
+      "boom/presets/*.toml"
       # The tests project's own: its ruff lays them out (tests/moon.yml).
       "tests/*.py"
       # The skill's programs and their settings: the project's own biome lays
